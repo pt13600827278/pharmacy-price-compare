@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { PLATFORMS } from "@/lib/platforms";
+import CompetitorDashboard from "@/components/CompetitorDashboard";
 import type { SortKey } from "@/lib/compare";
 import type {
   ComparisonGroup,
@@ -55,7 +56,7 @@ function csvCell(value: string | number): string {
 }
 
 export default function Home() {
-  const [mode, setMode] = useState<"ops" | "consumer">("ops");
+  const [mode, setMode] = useState<"competitor" | "ops" | "consumer">("competitor");
 
   // 消费者比价状态
   const [query, setQuery] = useState("");
@@ -228,6 +229,13 @@ export default function Home() {
 
       <nav className="mode-tabs" aria-label="工作模式">
         <button
+          className={mode === "competitor" ? "active" : ""}
+          onClick={() => setMode("competitor")}
+          aria-pressed={mode === "competitor"}
+        >
+          竞对门店
+        </button>
+        <button
           className={mode === "ops" ? "active" : ""}
           onClick={() => setMode("ops")}
           aria-pressed={mode === "ops"}
@@ -243,7 +251,9 @@ export default function Home() {
         </button>
       </nav>
 
-      {mode === "ops" ? (
+      {mode === "competitor" ? (
+        <CompetitorDashboard />
+      ) : mode === "ops" ? (
         <>
           <section className="hero ops-hero">
             <h1>

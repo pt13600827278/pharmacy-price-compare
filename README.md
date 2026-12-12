@@ -1,13 +1,21 @@
 # 药价通 · 药店外卖多平台比价系统
 
-一个从零搭建的全栈 Web 应用，包含两种模式：
+一个从零搭建的全栈 Web 应用，包含三种模式：
 
-- **商家运营台（默认）**：批量导入商品，生成多平台价格矩阵、调价建议、毛利测算、库存预警和运营分析表，可导出 CSV。
+- **竞对门店（默认，视频同款）**：对标美团闪购同商圈竞对门店，展示同条码（69 码）价格比对、调价建议、竞对热销我方缺品 TOP，可导出 CSV。
+- **商家运营台**：批量导入商品，生成多平台价格矩阵、调价建议、毛利测算、库存预警和运营分析表，可导出 CSV。
 - **消费者比价**：输入药品名称，一次对比各平台到手价、配送时效与促销信息，自动标出最低价与最大差价。
 
 > 当前版本使用**内置模拟数据 + 可插拔适配器**，开箱即用；接入真实平台时只需实现 `PriceAdapter` 接口并注册即可，不需要改前端。
 
 ## 功能
+
+### 竞对门店（视频同款）
+- 竞对门店概览：门店、平台、采集时刻、SKU 数、偏贵数、最大价差、可调价空间
+- 同条码比价清单（69 码）：竞对原价/折扣价/基准价、我方价格、价差、价格对比条
+- 调价建议：降价对标 / 可提价 / 保持，附建议价
+- 竞对热销我方缺品 TOP：月销、想买人数、神价到手价、促销、库存
+- 按价差 / 月销排序，导出比价清单 CSV
 
 ### 商家运营台
 - 批量商品清单（每行一个，最多 50 个）
@@ -55,6 +63,7 @@ npm run typecheck
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
+| GET | `/api/competitor` | 竞对门店比价、调价建议与缺品数据 |
 | POST | `/api/operations` | 批量生成价格矩阵、调价建议、毛利与运营分析 |
 | GET | `/api/quotes?q=布洛芬&platforms=meituan,jdhealth&sort=price-asc` | 查询消费者比价结果 |
 | GET | `/api/platforms` | 获取平台列表 |
@@ -81,13 +90,17 @@ app/
   api/platforms/route.ts    平台列表
   api/quotes/route.ts       消费者比价查询
   api/operations/route.ts   商家运营比价
-  page.tsx                  主界面（运营台 + 消费者比价）
+  api/competitor/route.ts   竞对门店比价与缺品
+  components/
+    CompetitorDashboard.tsx 竞对门店看板（视频同款）
+  page.tsx                  主界面（竞对门店 + 运营台 + 消费者比价）
   globals.css               样式
 lib/
   adapters/index.ts         适配器注册表
   adapters/types.ts         PriceAdapter 接口与模拟实现
   catalog.ts                药品目录与搜索
   compare.ts                比价、分组与排序
+  competitor.ts             竞对门店数据生成（69 码字段）
   platforms.ts              平台定义
   types.ts                  共享类型
 ```

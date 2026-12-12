@@ -104,3 +104,55 @@ export interface OperationResponse {
   analytics: OperationAnalytics;
   generatedAt: string;
 }
+
+// ——— 竞对门店看板（视频同款） ———
+
+export interface PriceMatchRow {
+  barcode: string;
+  competitorName: string;
+  competitorCategory: string;
+  competitorMonthlySales: number;
+  competitorOriginalPrice: number;
+  competitorDiscountPrice: number;
+  competitorBasePrice: number;
+  ourName: string;
+  ourPrice: number;
+  priceGap: number; // 我方 - 竞对，正=我方偏贵
+  suggestion: "lower" | "keep" | "raise";
+  suggestedPrice: number;
+}
+
+export interface MissingItemRow {
+  barcode: string;
+  spuId: string;
+  competitorName: string;
+  spec: string;
+  storeCategory: string;
+  meituanCategory: string;
+  monthlySales: number;
+  wantCount: number;
+  originalPrice: number;
+  discountPrice: number;
+  godPrice: number;
+  promo: string;
+  stock: number;
+}
+
+export interface CompetitorSummary {
+  storeName: string;
+  platform: string;
+  capturedAt: string;
+  totalSkus: number;
+  matchedCount: number;
+  missingCount: number;
+  overpricedCount: number;
+  maxPriceGap: number;
+  potentialSavings: number;
+}
+
+export interface CompetitorResponse {
+  summary: CompetitorSummary;
+  priceMatches: PriceMatchRow[];
+  missingItems: MissingItemRow[];
+  generatedAt: string;
+}
