@@ -6,6 +6,7 @@ import type {
   MissingItemRow,
   PriceMatchRow,
 } from "@/lib/types";
+import { apiFetch } from "@/lib/apiClient";
 
 function money(value: number): string {
   return value.toFixed(2);
@@ -45,7 +46,7 @@ export default function CompetitorBoard() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/competitor", { signal });
+      const response = await apiFetch("/api/competitor", { signal });
       if (!response.ok) throw new Error("接口请求失败");
       setData((await response.json()) as CompetitorResponse);
     } catch (err) {

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { PLATFORMS } from "@/lib/platforms";
 import CompetitorDashboard from "@/components/CompetitorDashboard";
+import { apiFetch } from "@/lib/apiClient";
 import type { SortKey } from "@/lib/compare";
 import type {
   ComparisonGroup,
@@ -105,7 +106,7 @@ export default function Home() {
         if (selectedPlatforms.length) params.set("platforms", selectedPlatforms.join(","));
         params.set("sort", sort);
 
-        const response = await fetch(`/api/quotes?${params.toString()}`, { signal });
+        const response = await apiFetch(`/api/quotes?${params.toString()}`, { signal });
         if (!response.ok) throw new Error("接口请求失败");
         const payload = (await response.json()) as {
           groups: ComparisonGroup[];
@@ -136,7 +137,7 @@ export default function Home() {
       setOpsLoading(true);
       setOpsError("");
       try {
-        const response = await fetch("/api/operations", {
+        const response = await apiFetch("/api/operations", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
