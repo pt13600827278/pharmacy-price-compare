@@ -61,3 +61,46 @@ export interface CompareResponse {
   groups: ComparisonGroup[];
   summary: CompareSummary;
 }
+
+export type RepriceTarget = "lowest" | "below-avg" | "margin";
+
+export interface OperationCell {
+  platformId: string;
+  platformName: string;
+  platformColor: string;
+  price: number;
+  deliveryMinutes: number;
+  stock: number;
+  promo?: string;
+}
+
+export interface OperationRow {
+  input: string;
+  itemId: string;
+  name: string;
+  spec: string;
+  category: string;
+  cost: number;
+  cells: OperationCell[];
+  lowestPrice: number;
+  averagePrice: number;
+  currentMargin: number;
+  suggestedPrice: number;
+  suggestedPlatformId: string;
+  suggestedMargin: number;
+  stockAlert: boolean;
+}
+
+export interface OperationAnalytics {
+  hourly: { slot: string; orders: number[] }[];
+  category: { category: string; skuCount: number; avgMargin: number }[];
+  repurchase: { platform: string; rate: number }[];
+}
+
+export interface OperationResponse {
+  platforms: Platform[];
+  rows: OperationRow[];
+  unmatched: string[];
+  analytics: OperationAnalytics;
+  generatedAt: string;
+}
